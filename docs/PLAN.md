@@ -153,11 +153,11 @@ Each gate is a tagged release you install and use before the next phase starts.
 
 ### M0: Repo, skeleton and CI
 
-- [ ] Create the Flutter app (package `com.nabin.liftlog`; rename freely) with Riverpod, go\_router, Drift and the lint set `flutter_lints`.
-- [ ] Bottom navigation with empty screens: Workout, Routines, Exercises, History, Profile/Stats.
-- [ ] `ci.yml`: `flutter analyze` and `flutter test` on every push and pull request.
-- [ ] `release.yml`: on a `v*` tag, build a signed release APK and attach it to a GitHub Release. Keystore, alias and passwords come from repository secrets.
-- [ ] Write `CLAUDE.md` (starter text in the last section) and a short README.
+- [x] Create the Flutter app (package `com.nabin.liftlog`; rename freely) with Riverpod, go\_router, Drift and the lint set `flutter_lints`.
+- [x] Bottom navigation with empty screens: Workout, Routines, Exercises, History, Profile/Stats.
+- [x] `ci.yml`: `flutter analyze` and `flutter test` on every push and pull request.
+- [x] `release.yml`: on a `v*` tag, build a signed release APK and attach it to a GitHub Release. Keystore, alias and passwords come from repository secrets.
+- [x] Write `CLAUDE.md` (starter text in the last section) and a short README.
 
 Done when: pushing tag `v0.0.1` produces an APK that installs on your phone and shows the five tabs.
 
