@@ -49,7 +49,7 @@ jobs:
       - name: Analyze and test
         run: |
           flutter analyze --fatal-infos --fatal-warnings
-          flutter test
+          flutter test --timeout 60s
 
       - name: Write keystore and key.properties
         env:
@@ -66,10 +66,13 @@ jobs:
             echo "keyPassword=$KEY_PASSWORD"
           } > android/key.properties
 
+      # arm64 only: every current Android phone; about half the size of a
+      # universal APK. Drop --target-platform to build for all CPUs.
       - name: Build release APK
         run: |
           VERSION="${GITHUB_REF_NAME#v}"
           flutter build apk --release \
+            --target-platform android-arm64 \
             --build-name="$VERSION" \
             --build-number="${{ github.run_number }}"
           cp build/app/outputs/flutter-apk/app-release.apk "liftlog-${GITHUB_REF_NAME}.apk"

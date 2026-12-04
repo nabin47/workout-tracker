@@ -2,20 +2,29 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../features/exercises/exercise_detail_screen.dart';
+import '../features/exercises/exercise_form_screen.dart';
 import '../features/exercises/exercises_screen.dart';
 import '../features/history/history_screen.dart';
 import '../features/routines/routines_screen.dart';
+import '../features/settings/plate_inventory_screen.dart';
+import '../features/settings/settings_screen.dart';
 import '../features/shell/home_shell.dart';
 import '../features/stats/stats_screen.dart';
 import '../features/workout/workout_screen.dart';
 
-/// Top-level paths, one per bottom-navigation tab.
+/// Paths used for navigation. Keep all route strings here.
 abstract final class AppRoutes {
   static const workout = '/workout';
   static const routines = '/routines';
   static const exercises = '/exercises';
+  static const newExercise = '/exercises/new';
+  static String exercise(String id) => '/exercises/$id';
+  static String editExercise(String id) => '/exercises/$id/edit';
   static const history = '/history';
   static const stats = '/stats';
+  static const settings = '/stats/settings';
+  static const plates = '/stats/settings/plates';
 }
 
 GoRouter buildRouter({String initialLocation = AppRoutes.workout}) {
@@ -30,18 +39,63 @@ GoRouter buildRouter({String initialLocation = AppRoutes.workout}) {
         branches: [
           _branch(AppRoutes.workout, const WorkoutScreen()),
           _branch(AppRoutes.routines, const RoutinesScreen()),
-          _branch(AppRoutes.exercises, const ExercisesScreen()),
+          _branch(
+            AppRoutes.exercises,
+            const ExercisesScreen(),
+            routes: [
+              // 'new' must come before ':id'.
+              GoRoute(
+                path: 'new',
+                builder: (context, state) => const ExerciseFormScreen(),
+              ),
+              GoRoute(
+                path: ':id',
+                builder: (context, state) => ExerciseDetailScreen(
+                  exerciseId: state.pathParameters['id']!,
+                ),
+                routes: [
+                  GoRoute(
+                    path: 'edit',
+                    builder: (context, state) => ExerciseFormScreen(
+                      exerciseId: state.pathParameters['id'],
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
           _branch(AppRoutes.history, const HistoryScreen()),
-          _branch(AppRoutes.stats, const StatsScreen()),
+          _branch(
+            AppRoutes.stats,
+            const StatsScreen(),
+            routes: [
+              GoRoute(
+                path: 'settings',
+                builder: (context, state) => const SettingsScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'plates',
+                    builder: (context, state) => const PlateInventoryScreen(),
+                  ),
+                ],
+              ),
+            ],
+          ),
         ],
       ),
     ],
   );
 }
 
-StatefulShellBranch _branch(String path, Widget child) {
+StatefulShellBranch _branch(
+  String path,
+  Widget child, {
+  List<RouteBase> routes = const [],
+}) {
   return StatefulShellBranch(
-    routes: [GoRoute(path: path, builder: (context, state) => child)],
+    routes: [
+      GoRoute(path: path, builder: (context, state) => child, routes: routes),
+    ],
   );
 }
 
