@@ -1,0 +1,12 @@
+targets:
+  $default:
+    builders:
+      drift_dev:
+        options:
+          # ISO-8601 text keeps UTC timestamps explicit and readable in
+          # backups ("2026-12-04T10:00:00.000Z").
+          store_date_time_values_as_text: true
+          databases:
+            liftlog: lib/data/database/app_database.dart
+          schema_dir: drift_schemas/
+          test_dir: test/drift/

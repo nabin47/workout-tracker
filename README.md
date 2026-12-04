@@ -9,25 +9,47 @@ milestones are in [docs/PLAN.md](docs/PLAN.md).
 
 ## Status
 
-M0 (skeleton and CI) is done: the app opens with five empty tabs.
+- **M0** skeleton and CI: done (v0.0.1).
+- **M1** database and exercise library: 876 seeded exercises with photos,
+  search and filters, custom exercises, settings (kg/lb, theme, rest timer,
+  bar and plates).
 
 ## Project layout
 
 ```
 lib/
   core/        theme, router
-  data/        Drift database and repositories (M1)
+  data/        Drift database, DAOs, repositories, seed import
   domain/      pure Dart business logic, unit-tested
-  features/    one folder per tab
-test/          unit and widget tests
+  features/    one folder per screen area
+assets/exercises/   seed JSON + WebP photos (Free Exercise DB, public domain)
+drift_schemas/      exported schema per version, for migration tests
+tool/               build_exercise_seed.py (regenerates the seed assets)
+test/          unit, database, migration and widget tests
 .github/workflows/
   ci.yml       analyze + test on every push and pull request
   release.yml  signed APK on every v* tag
 ```
 
+## Exercise data
+
+The library comes from the public-domain
+[Free Exercise DB](https://github.com/yuhonas/free-exercise-db).
+`tool/build_exercise_seed.py` converts it: it maps muscles and equipment
+onto the app's groups, picks an exercise type, gives each exercise a stable
+UUID, and saves one 400 px WebP photo per exercise. The output is committed,
+so the script only runs when the seed is refreshed.
+
+## Database changes
+
+Generated Drift code is committed; CI fails if it is stale. For any schema
+change: bump `schemaVersion`, add the migration step, run
+`dart run drift_dev make-migrations`, and fill in the generated migration
+test.
+
 ## Releases
 
-Every tag that starts with `v` (for example `v0.0.1`) builds a signed APK
+Every tag that starts with `v` (for example `v0.0.1`) builds a signed arm64 APK
 and attaches it to a GitHub Release. The version name comes from the tag and
 the build number from the workflow run number.
 

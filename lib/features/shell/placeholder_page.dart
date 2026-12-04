@@ -7,17 +7,19 @@ class PlaceholderPage extends StatelessWidget {
     required this.title,
     required this.icon,
     required this.message,
+    this.actions = const [],
   });
 
   final String title;
   final IconData icon;
   final String message;
+  final List<Widget> actions;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(title: Text(title)),
+      appBar: AppBar(title: Text(title), actions: actions),
       body: Center(
         child: Padding(
           padding: const EdgeInsets.all(32),

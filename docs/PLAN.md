@@ -163,11 +163,11 @@ Done when: pushing tag `v0.0.1` produces an APK that installs on your phone and 
 
 ### M1: Database and exercise library
 
-- [ ] All Drift tables from the data model, schema version 1, with DAOs and repositories.
-- [ ] Seed script that converts Free Exercise DB JSON into `assets/exercises/` and maps its muscles onto our muscle groups; images compressed to WebP.
-- [ ] Exercises tab: search, muscle and equipment filters, recently used, detail page with instructions and image.
-- [ ] Create, edit and archive custom exercises.
-- [ ] Settings screen with kg/lb, theme, default rest, bar and plate inventory.
+- [x] All Drift tables from the data model, schema version 1, with DAOs and repositories. *(Done for exercises and settings; workout and routine DAOs are added in M2/M3 next to the screens that use them. Schema v1 is exported in `drift_schemas/` with a schema test.)*
+- [x] Seed script that converts Free Exercise DB JSON into `assets/exercises/` and maps its muscles onto our muscle groups; images compressed to WebP. *(One start-position photo per exercise at 400 px: 873 images, about 9 MB.)*
+- [x] Exercises tab: search, muscle and equipment filters, recently used *(appears once workouts are logged in M2)*, detail page with instructions and image.
+- [x] Create, edit and archive custom exercises.
+- [x] Settings screen with kg/lb, theme, default rest, bar and plate inventory.
 
 Done when: the library opens offline in under a second and a custom exercise survives an app restart.
 
