@@ -37,6 +37,7 @@ class AppSettings {
     this.defaultRestSeconds = 120,
     this.barWeightKg = 20,
     this.plates = defaultKgPlates,
+    this.showRpe = true,
   });
 
   final WeightUnit unit;
@@ -46,6 +47,9 @@ class AppSettings {
 
   /// Sorted heaviest first.
   final List<PlateStock> plates;
+
+  /// Show the RPE column when logging sets.
+  final bool showRpe;
 
   static const minRestSeconds = 15;
   static const maxRestSeconds = 600;
@@ -80,12 +84,14 @@ class AppSettings {
     int? defaultRestSeconds,
     double? barWeightKg,
     List<PlateStock>? plates,
+    bool? showRpe,
   }) => AppSettings(
     unit: unit ?? this.unit,
     themeMode: themeMode ?? this.themeMode,
     defaultRestSeconds: defaultRestSeconds ?? this.defaultRestSeconds,
     barWeightKg: barWeightKg ?? this.barWeightKg,
     plates: plates != null ? sortPlates(plates) : this.plates,
+    showRpe: showRpe ?? this.showRpe,
   );
 
   /// Switches the display unit. If the bar and plates are still the old
@@ -101,6 +107,7 @@ class AppSettings {
       defaultRestSeconds: defaultRestSeconds,
       barWeightKg: barIsDefault ? defaultBarFor(newUnit) : barWeightKg,
       plates: platesAreDefault ? defaultPlatesFor(newUnit) : plates,
+      showRpe: showRpe,
     );
   }
 
@@ -148,6 +155,7 @@ class AppSettings {
   static const kDefaultRest = 'default_rest_seconds';
   static const kBarWeight = 'bar_weight_kg';
   static const kPlates = 'plates';
+  static const kShowRpe = 'show_rpe';
 
   Map<String, String> toMap() => {
     kUnit: unit.name,
@@ -157,6 +165,7 @@ class AppSettings {
     kPlates: jsonEncode([
       for (final p in plates) {'kg': p.weightKg, 'pairs': p.pairs},
     ]),
+    kShowRpe: '$showRpe',
   };
 
   /// Reads stored values. Missing or corrupt values fall back to defaults
@@ -178,6 +187,7 @@ class AppSettings {
           : rest.clamp(minRestSeconds, maxRestSeconds),
       barWeightKg: bar == null || bar < 0 ? defaultBarFor(unit) : bar,
       plates: _parsePlates(map[kPlates]) ?? defaultPlatesFor(unit),
+      showRpe: map[kShowRpe] != 'false',
     );
   }
 
@@ -204,6 +214,7 @@ class AppSettings {
       other.themeMode == themeMode &&
       other.defaultRestSeconds == defaultRestSeconds &&
       (other.barWeightKg - barWeightKg).abs() < 1e-6 &&
+      other.showRpe == showRpe &&
       _listEquals(other.plates, plates);
 
   @override
@@ -213,6 +224,7 @@ class AppSettings {
     defaultRestSeconds,
     (barWeightKg * 1000).round(),
     Object.hashAll(plates),
+    showRpe,
   );
 }
 

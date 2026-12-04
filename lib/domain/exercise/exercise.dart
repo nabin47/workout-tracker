@@ -17,6 +17,7 @@ class Exercise {
     this.notes,
     this.isCustom = false,
     this.archived = false,
+    this.defaultRestSeconds,
   });
 
   final String id;
@@ -35,6 +36,9 @@ class Exercise {
   final String? notes;
   final bool isCustom;
   final bool archived;
+
+  /// Rest after a set of this exercise; null = the default from settings.
+  final int? defaultRestSeconds;
 
   @override
   String toString() => 'Exercise($name)';

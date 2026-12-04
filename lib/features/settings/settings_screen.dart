@@ -95,6 +95,13 @@ class SettingsScreen extends ConsumerWidget {
               }
             },
           ),
+          SwitchListTile(
+            secondary: const Icon(Icons.speed),
+            title: const Text('Log RPE'),
+            subtitle: const Text('Rate of perceived exertion, 6 to 10'),
+            value: settings.showRpe,
+            onChanged: (on) => save(settings.copyWith(showRpe: on)),
+          ),
           const _Section('Equipment'),
           ListTile(
             leading: const Icon(Icons.horizontal_rule),

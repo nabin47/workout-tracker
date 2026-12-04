@@ -7,6 +7,7 @@ import '../../domain/exercise/muscle_group.dart';
 import 'converters.dart';
 import 'daos/exercises_dao.dart';
 import 'daos/settings_dao.dart';
+import 'daos/workouts_dao.dart';
 import 'tables.dart';
 
 part 'app_database.g.dart';
@@ -26,7 +27,7 @@ part 'app_database.g.dart';
     ProgressPhotos,
     Settings,
   ],
-  daos: [ExercisesDao, SettingsDao],
+  daos: [ExercisesDao, SettingsDao, WorkoutsDao],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);

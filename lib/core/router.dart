@@ -11,11 +11,16 @@ import '../features/settings/plate_inventory_screen.dart';
 import '../features/settings/settings_screen.dart';
 import '../features/shell/home_shell.dart';
 import '../features/stats/stats_screen.dart';
+import '../features/workout/exercise_picker_screen.dart';
+import '../features/workout/finish_workout_screen.dart';
 import '../features/workout/workout_screen.dart';
 
 /// Paths used for navigation. Keep all route strings here.
 abstract final class AppRoutes {
   static const workout = '/workout';
+  static const addExercises = '/workout/add';
+  static const replaceExercise = '/workout/replace';
+  static const finishWorkout = '/workout/finish';
   static const routines = '/routines';
   static const exercises = '/exercises';
   static const newExercise = '/exercises/new';
@@ -37,7 +42,25 @@ GoRouter buildRouter({String initialLocation = AppRoutes.workout}) {
         builder: (context, state, navigationShell) =>
             HomeShell(navigationShell: navigationShell),
         branches: [
-          _branch(AppRoutes.workout, const WorkoutScreen()),
+          _branch(
+            AppRoutes.workout,
+            const WorkoutScreen(),
+            routes: [
+              GoRoute(
+                path: 'add',
+                builder: (context, state) => const ExercisePickerScreen(),
+              ),
+              GoRoute(
+                path: 'replace',
+                builder: (context, state) =>
+                    const ExercisePickerScreen(multiple: false),
+              ),
+              GoRoute(
+                path: 'finish',
+                builder: (context, state) => const FinishWorkoutScreen(),
+              ),
+            ],
+          ),
           _branch(AppRoutes.routines, const RoutinesScreen()),
           _branch(
             AppRoutes.exercises,

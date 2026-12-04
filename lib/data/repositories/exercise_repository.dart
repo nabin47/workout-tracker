@@ -15,15 +15,15 @@ class ExerciseRepository {
   DateTime _now() => _clock().toUtc();
 
   Stream<List<Exercise>> watchAll() =>
-      _db.exercisesDao.watchAll().map((rows) => rows.map(_toDomain).toList());
+      _db.exercisesDao.watchAll().map((rows) => rows.map(toDomain).toList());
 
   Stream<Exercise?> watchById(String id) => _db.exercisesDao
       .watchById(id)
-      .map((row) => row == null ? null : _toDomain(row));
+      .map((row) => row == null ? null : toDomain(row));
 
   Future<Exercise?> getById(String id) async {
     final row = await _db.exercisesDao.getById(id);
-    return row == null ? null : _toDomain(row);
+    return row == null ? null : toDomain(row);
   }
 
   Stream<List<String>> watchRecentlyUsedIds() =>
@@ -80,7 +80,17 @@ class ExerciseRepository {
         ExercisesCompanion(archived: Value(archived), updatedAt: Value(_now())),
       );
 
-  static Exercise _toDomain(ExerciseRow r) => Exercise(
+  /// Per-exercise rest time; null goes back to the default from settings.
+  Future<void> setDefaultRest(String id, int? seconds) =>
+      _db.exercisesDao.updateExercise(
+        id,
+        ExercisesCompanion(
+          defaultRestSeconds: Value(seconds),
+          updatedAt: Value(_now()),
+        ),
+      );
+
+  static Exercise toDomain(ExerciseRow r) => Exercise(
     id: r.id,
     name: r.name,
     type: r.type,
@@ -93,5 +103,6 @@ class ExerciseRepository {
     notes: r.notes,
     isCustom: r.isCustom,
     archived: r.archived,
+    defaultRestSeconds: r.defaultRestSeconds,
   );
 }

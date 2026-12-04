@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:liftlog/app.dart';
 import 'package:liftlog/data/database/app_database.dart';
+import 'package:liftlog/core/services/rest_alerts.dart';
 import 'package:liftlog/data/providers.dart';
 
 import 'test_database.dart';
@@ -14,7 +15,10 @@ late String seedJson;
 Future<void> loadSeedOnce() async => seedJson = await loadSeedFromDisk();
 
 /// Pumps the whole app on a fresh in-memory database with the real library.
-Future<AppDatabase> pumpApp(WidgetTester tester) async {
+Future<AppDatabase> pumpApp(
+  WidgetTester tester, {
+  FakeRestAlerts? alerts,
+}) async {
   // A typical phone screen (about 411 × 914 logical pixels).
   tester.view.physicalSize = const Size(1080, 2400);
   tester.view.devicePixelRatio = 2.625;
@@ -37,6 +41,7 @@ Future<AppDatabase> pumpApp(WidgetTester tester) async {
       overrides: [
         databaseProvider.overrideWithValue(db),
         exerciseSeedLoaderProvider.overrideWithValue(() async => seedJson),
+        restAlertsProvider.overrideWithValue(alerts ?? FakeRestAlerts()),
       ],
       child: const LiftLogApp(),
     ),
@@ -62,4 +67,23 @@ Future<void> tapTab(WidgetTester tester, String label) async {
     find.descendant(of: find.byType(NavigationBar), matching: find.text(label)),
   );
   await tester.pumpAndSettle();
+}
+
+/// Records rest alerts instead of posting notifications.
+class FakeRestAlerts implements RestAlerts {
+  final scheduled = <({DateTime endsAt, String next})>[];
+  var cancels = 0;
+  var prepared = 0;
+
+  @override
+  Future<void> prepare() async => prepared++;
+
+  @override
+  Future<void> schedule({
+    required DateTime endsAt,
+    required String nextExercise,
+  }) async => scheduled.add((endsAt: endsAt, next: nextExercise));
+
+  @override
+  Future<void> cancel() async => cancels++;
 }
