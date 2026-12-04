@@ -173,15 +173,15 @@ Done when: the library opens offline in under a second and a custom exercise sur
 
 ### M2: Live workout logging (the core)
 
-- [ ] Start empty workout; add exercises from the library picker; sets with weight, reps, RPE and set type.
-- [ ] Previous column from the last workout containing that exercise; tap to copy.
-- [ ] Inputs adapt to the exercise type (duration, distance, assisted weight and so on).
-- [ ] Supersets: select exercises and group them; shared colour band.
-- [ ] Rest timer with persistent notification, sound and vibration, ±15 s, per-exercise default.
-- [ ] Reorder, replace and remove exercises; notes; plate calculator and warm-up calculator sheets.
-- [ ] Save the active workout on every change; resume banner after an app kill.
-- [ ] Finish flow: summary, rename, adjust start and end time, discard with confirmation.
-- [ ] Domain unit tests: 1RM, plate maths (including impossible loads), warm-up sets, unit conversion.
+- [x] Start empty workout; add exercises from the library picker; sets with weight, reps, RPE and set type. *(RPE column can be hidden in Settings. Set types: normal, warm-up, drop, failure.)*
+- [x] Previous column from the last workout containing that exercise; tap to copy. *(Ticking an empty set also copies last time's values. New exercises start with last time's set count.)*
+- [x] Inputs adapt to the exercise type (duration, distance, assisted weight and so on).
+- [x] Supersets: select exercises and group them; shared colour band. *(The rest timer only starts after the last exercise of the superset.)*
+- [x] Rest timer with persistent notification, sound and vibration, ±15 s, per-exercise default. *(A countdown notification plus an exact alarm for the end, rather than a foreground service; the timer survives an app kill.)*
+- [x] Reorder, replace and remove exercises; notes; plate calculator and warm-up calculator sheets.
+- [x] Save the active workout on every change; resume banner after an app kill. *(Every edit is written to SQLite immediately; covered by a kill-and-reopen test on an on-disk database.)*
+- [x] Finish flow: summary, rename, adjust start and end time, discard with confirmation. *(Unticked sets are removed on finish, with a warning first. PR celebrations come with records in M4.)*
+- [x] Domain unit tests: 1RM, plate maths (including impossible loads), warm-up sets, unit conversion.
 
 Done when: you log a real gym session end to end, kill the app mid-workout, reopen it, and nothing is lost.
 

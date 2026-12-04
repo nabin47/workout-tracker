@@ -13,6 +13,9 @@ milestones are in [docs/PLAN.md](docs/PLAN.md).
 - **M1** database and exercise library: 876 seeded exercises with photos,
   search and filters, custom exercises, settings (kg/lb, theme, rest timer,
   bar and plates).
+- **M2** live workout logging: sets by exercise type, previous column,
+  supersets, rest timer with lock-screen alerts, plate and warm-up
+  calculators, finish flow; every change is saved instantly.
 
 ## Project layout
 

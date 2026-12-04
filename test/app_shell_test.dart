@@ -23,7 +23,7 @@ void main() {
         findsOneWidget,
       );
     }
-    expect(find.textContaining('Live logging arrives in M2'), findsOneWidget);
+    expect(find.text('Start empty workout'), findsOneWidget);
   });
 
   testWidgets('tapping a tab switches the page', (tester) async {
@@ -35,7 +35,7 @@ void main() {
       'Exercises': 'Search exercises',
       'History': 'Coming in M4',
       'Stats': 'arrive in M4 and M5',
-      'Workout': 'Live logging arrives in M2',
+      'Workout': 'Start empty workout',
     };
     for (final entry in cases.entries) {
       await tapTab(tester, entry.key);

@@ -21,10 +21,13 @@ void main() {
         PlateStock(weightKg: 1.25, pairs: 2),
         PlateStock(weightKg: 20, pairs: 6),
       ],
+      showRpe: false,
     );
     final back = AppSettings.fromMap(s.toMap());
     expect(back, s);
     expect(back.plates.first.weightKg, 20, reason: 'sorted heaviest first');
+    expect(back.showRpe, isFalse);
+    expect(back.withUnit(WeightUnit.kg).showRpe, isFalse);
   });
 
   test('fromMap survives missing and corrupt values', () {
